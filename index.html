@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living Things Adventure! - Grade 1 Science</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;700;800&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #FF6B9D;
+            --yellow: #FFD93D;
+            --green: #6BCF7F;
+            --blue: #4D96FF;
+            --purple: #9D4EDD;
+            --orange: #FF9F1C;
+            --red: #EF476F;
+            --cyan: #06FFA5;
+            --bg: #FFF8E7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: #2D3748;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFE5B4 50%, #FFD93D 100%);
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float-around 20s infinite ease-in-out;
+        }
+
+        @keyframes float-around {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, 50px) rotate(90deg); }
+            50% { transform: translate(0, 100px) rotate(180deg); }
+            75% { transform: translate(-50px, 50px) rotate(270deg); }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFD93D 50%, #6BCF7F 100%);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '🌟';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.2;
+            top: -20px;
+            left: 10%;
+            animation: spin 10s linear infinite;
+        }
+
+        header::after {
+            content: '🌈';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.2;
+            top: -20px;
+            right: 10%;
+            animation: spin 10s linear infinite reverse;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-family: 'Chewy', cursive;
+            font-size: 4rem;
+            color: white;
+            text-shadow: 
+                4px 4px 0 #FF6B9D,
+                8px 8px 0 #9D4EDD,
+                12px 12px 30px rgba(0,0,0,0.3);
+            margin-bottom: 0.5rem;
+            position: relative;
+            animation: wiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .subtitle {
+            font-family: 'Sniglet', cursive;
+            font-size: 2rem;
+            color: white;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 5px solid var(--pink);
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 20px;
+            font-family: 'Sniglet', cursive;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 0 rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--pink), var(--orange));
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: slideIn 0.6s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border: 6px solid;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(135deg, var(--pink), var(--yellow), var(--green), var(--blue), var(--purple));
+            border-radius: 30px;
+            z-index: -1;
+            animation: rainbow 3s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .card h2 {
+            font-family: 'Chewy', cursive;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--pink);
+            text-shadow: 3px 3px 0 var(--yellow);
+        }
+
+        .card h3 {
+            font-family: 'Sniglet', cursive;
+            font-size: 2.2rem;
+            margin: 2rem 0 1.5rem;
+            color: var(--purple);
+            font-weight: 800;
+        }
+
+        .card p, .card li {
+            font-size: 1.4rem;
+            line-height: 2;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .card ul {
+            margin-left: 2rem;
+        }
+
+        /* Example Grid */
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .example-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 5px solid;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .example-card:hover {
+            transform: translateY(-15px) rotate(-5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce-icon 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce-icon {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .example-card h4 {
+            font-family: 'Sniglet', cursive;
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+        }
+
+        .example-card p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* Activity Box */
+        .activity-box {
+            background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 6px solid var(--blue);
+            box-shadow: 0 10px 30px rgba(77,150,255,0.3);
+        }
+
+        .activity-box h3 {
+            color: #0369A1;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Chewy', cursive;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--green), #059669);
+            color: white;
+            border: none;
+            padding: 1.5rem 3rem;
+            border-radius: 20px;
+            font-family: 'Sniglet', cursive;
+            font-size: 1.4rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 0 rgba(0,0,0,0.2);
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, var(--pink), var(--red));
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, var(--orange), var(--yellow));
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        /* Quiz Box */
+        .quiz-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 6px solid var(--orange);
+            box-shadow: 0 10px 30px rgba(255,159,28,0.3);
+        }
+
+        .quiz-box h3 {
+            color: #C2410C;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Chewy', cursive;
+        }
+
+        .question {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-left: 8px solid var(--purple);
+        }
+
+        .question h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            background: #F3F4F6;
+            padding: 1.5rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 4px solid transparent;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .option:hover {
+            background: #E5E7EB;
+            transform: translateX(10px) scale(1.02);
+            border-color: var(--blue);
+        }
+
+        .option.selected {
+            border-color: var(--blue);
+            background: #DBEAFE;
+            transform: translateX(10px);
+        }
+
+        .option.correct {
+            border-color: var(--green);
+            background: #D1FAE5;
+            animation: correctBounce 0.6s;
+        }
+
+        @keyframes correctBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .option.incorrect {
+            border-color: var(--red);
+            background: #FEE2E2;
+            animation: shake 0.6s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-15px); }
+            75% { transform: translateX(15px); }
+        }
+
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 2rem;
+            border-radius: 15px;
+            font-weight: 800;
+            display: none;
+            font-size: 1.4rem;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: popIn 0.5s;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .feedback.correct {
+            background: #D1FAE5;
+            color: #065F46;
+            border: 4px solid var(--green);
+        }
+
+        .feedback.incorrect {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 4px solid var(--red);
+        }
+
+        .score-display {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 5px solid var(--purple);
+        }
+
+        .drag-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            cursor: move;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            border: 4px solid var(--purple);
+            font-size: 1.3rem;
+            text-align: center;
+            font-weight: 800;
+            transition: all 0.3s;
+            margin: 0.8rem;
+            display: inline-block;
+        }
+
+        .drag-item:hover {
+            transform: rotate(-5deg) scale(1.08);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .drop-zone {
+            background: rgba(157, 78, 221, 0.15);
+            border: 5px dashed var(--purple);
+            border-radius: 20px;
+            padding: 2.5rem;
+            min-height: 200px;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .drop-zone.drag-over {
+            background: rgba(157, 78, 221, 0.35);
+            transform: scale(1.03);
+            border-color: var(--pink);
+        }
+
+        .visual-demo {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 2rem 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 5px solid var(--purple);
+        }
+
+        .interactive-item {
+            display: inline-block;
+            padding: 2rem 3rem;
+            margin: 1rem;
+            border-radius: 20px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 5px solid;
+            background: white;
+        }
+
+        .interactive-item:hover {
+            transform: scale(1.15) rotate(-5deg);
+        }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.4s;
+            border: 6px solid;
+            position: relative;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+        }
+
+        .topic-card .icon {
+            font-size: 6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .topic-card h3 {
+            margin: 1rem 0;
+            font-size: 1.8rem;
+        }
+
+        .topic-card p {
+            font-size: 1.3rem;
+        }
+
+        /* Body Parts Interactive */
+        .body-diagram {
+            position: relative;
+            max-width: 400px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .body-part {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: var(--pink);
+            border: 4px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .body-part:hover {
+            transform: scale(1.3);
+            z-index: 10;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.5rem;
+            }
+
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            .card h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="floating-shape" style="width: 100px; height: 100px; background: var(--pink); top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-shape" style="width: 80px; height: 80px; background: var(--blue); top: 60%; left: 80%; animation-delay: 5s;"></div>
+        <div class="floating-shape" style="width: 120px; height: 120px; background: var(--green); top: 40%; left: 20%; animation-delay: 10s;"></div>
+        <div class="floating-shape" style="width: 90px; height: 90px; background: var(--yellow); top: 80%; left: 60%; animation-delay: 15s;"></div>
+    </div>
+
+    <header>
+        <h1>🌱 Living Things Adventure! 🐾</h1>
+        <p class="subtitle">Let's Explore Our Amazing World!</p>
+    </header>
+
+    <nav>
+        <div class="nav-grid">
+            <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+            <button class="nav-btn" onclick="showPage('b21')">B2.1 - Nature Connection</button>
+            <button class="nav-btn" onclick="showPage('b22')">B2.2 - Basic Needs</button>
+            <button class="nav-btn" onclick="showPage('b23')">B2.3 - Body Features</button>
+            <button class="nav-btn" onclick="showPage('b24')">B2.4 - Body Parts</button>
+            <button class="nav-btn" onclick="showPage('b25')">B2.5 - Healthy Earth</button>
+            <button class="nav-btn" onclick="showPage('b26')">B2.6 - Helping Each Other</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="card" style="border-color: var(--pink);">
+                <h2>Welcome, Young Explorers! 🌟</h2>
+                <p>Get ready for an AMAZING adventure learning about living things! You'll discover plants, animals, and how everything in nature works together!</p>
+                <p>Click on any topic below to start your journey. Have fun learning! 🎉</p>
+            </div>
+
+            <div class="home-grid">
+                <div class="topic-card" style="border-color: var(--pink);" onclick="showPage('b21')">
+                    <div class="icon">🌍</div>
+                    <h3>Nature Connection</h3>
+                    <p>Living and non-living things!</p>
+                </div>
+                <div class="topic-card" style="border-color: var(--yellow);" onclick="showPage('b22')">
+                    <div class="icon">🍎</div>
+                    <h3>Basic Needs</h3>
+                    <p>What all living things need!</p>
+                </div>
+                <div class="topic-card" style="border-color: var(--green);" onclick="showPage('b23')">
+                    <div class="icon">🦋</div>
+                    <h3>Body Features</h3>
+                    <p>Special parts that help us!</p>
+                </div>
+                <div class="topic-card" style="border-color: var(--blue);" onclick="showPage('b24')">
+                    <div class="icon">👁️</div>
+                    <h3>Body Parts</h3>
+                    <p>Learning about our bodies!</p>
+                </div>
+                <div class="topic-card" style="border-color: var(--purple);" onclick="showPage('b25')">
+                    <div class="icon">🌈</div>
+                    <h3>Healthy Earth</h3>
+                    <p>Clean air, water, and food!</p>
+                </div>
+                <div class="topic-card" style="border-color: var(--orange);" onclick="showPage('b26')">
+                    <div class="icon">🤝</div>
+                    <h3>Helping Each Other</h3>
+                    <p>How living things help!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- B2.1 PAGE -->
+        <div id="b21" class="page">
+            <div class="card" style="border-color: var(--pink);">
+                <h2>B2.1 - Nature Connection 🌍</h2>
+                <p>Our natural environment is like a big family where <strong>living things</strong> and <strong>non-living things</strong> work together!</p>
+
+                <h3>Living Things 🐾</h3>
+                <p>Living things are things that are alive! They can grow, need food, and have babies!</p>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🌳</div>
+                        <h4>Plants</h4>
+                        <p>Trees, flowers, grass!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">🐕</div>
+                        <h4>Animals</h4>
+                        <p>Dogs, cats, birds, fish!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--orange);">
+                        <div class="icon">🐛</div>
+                        <h4>Insects</h4>
+                        <p>Butterflies, bees, ants!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">👨‍👩‍👧‍👦</div>
+                        <h4>People</h4>
+                        <p>You, your family, friends!</p>
+                    </div>
+                </div>
+
+                <h3>Non-Living Things 🪨</h3>
+                <p>Non-living things are not alive, but living things need them!</p>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">💧</div>
+                        <h4>Water</h4>
+                        <p>Rivers, lakes, rain!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--yellow);">
+                        <div class="icon">☀️</div>
+                        <h4>Sunlight</h4>
+                        <p>Light and heat from sun!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--purple);">
+                        <div class="icon">🪨</div>
+                        <h4>Rocks</h4>
+                        <p>Stones, pebbles, soil!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--cyan);">
+                        <div class="icon">💨</div>
+                        <h4>Air</h4>
+                        <p>Wind we breathe!</p>
+                    </div>
+                </div>
+
+                <h3>How They Work Together! 🤝</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🌻</div>
+                        <h4>Plants Need</h4>
+                        <p>Sun, water, and soil to grow!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">🐠</div>
+                        <h4>Fish Need</h4>
+                        <p>Water to swim and live!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🦋</div>
+                        <h4>Butterflies Need</h4>
+                        <p>Flowers for food!</p>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <h3>🎯 Activity: Sort Living & Non-Living!</h3>
+                    <p>Drag each thing to the right box - is it LIVING or NON-LIVING?</p>
+                    
+                    <div style="text-align: center; margin: 2rem 0;" id="b21-items">
+                        <div class="drag-item" draggable="true" data-category="living">🐶 Dog</div>
+                        <div class="drag-item" draggable="true" data-category="nonliving">🪨 Rock</div>
+                        <div class="drag-item" draggable="true" data-category="living">🌸 Flower</div>
+                        <div class="drag-item" draggable="true" data-category="nonliving">💧 Water</div>
+                        <div class="drag-item" draggable="true" data-category="living">🐝 Bee</div>
+                        <div class="drag-item" draggable="true" data-category="nonliving">☀️ Sunlight</div>
+                        <div class="drag-item" draggable="true" data-category="living">🌳 Tree</div>
+                        <div class="drag-item" draggable="true" data-category="nonliving">💨 Air</div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                        <div>
+                            <h4 style="text-align: center; color: var(--green); font-size: 2rem;">🌱 LIVING Things</h4>
+                            <div class="drop-zone" data-category="living"></div>
+                        </div>
+                        <div>
+                            <h4 style="text-align: center; color: var(--blue); font-size: 2rem;">🪨 NON-LIVING Things</h4>
+                            <div class="drop-zone" data-category="nonliving"></div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-check" onclick="checkB21Activity()">Check Answers!</button>
+                        <button class="btn btn-reset" onclick="resetB21Activity()">Start Over</button>
+                    </div>
+                    <div id="b21-feedback" class="feedback"></div>
+                </div>
+
+                <div class="quiz-box">
+                    <h3>📝 Quiz Time!</h3>
+                    <div id="b21-quiz"></div>
+                    <button class="btn btn-check" onclick="checkQuiz('b21')" style="margin-top: 1.5rem;">Check My Quiz!</button>
+                    <div id="b21-quiz-score" class="score-display" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- B2.2 PAGE -->
+        <div id="b22" class="page">
+            <div class="card" style="border-color: var(--yellow);">
+                <h2>B2.2 - Basic Needs 🍎</h2>
+                <p>ALL living things need certain things to stay alive and healthy!</p>
+
+                <h3>The 6 Basic Needs 🌟</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">💨</div>
+                        <h4>AIR</h4>
+                        <p>We breathe air to live!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--cyan);">
+                        <div class="icon">💧</div>
+                        <h4>WATER</h4>
+                        <p>We drink water to stay alive!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🍎</div>
+                        <h4>FOOD</h4>
+                        <p>We eat food for energy!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--orange);">
+                        <div class="icon">🔥</div>
+                        <h4>HEAT</h4>
+                        <p>Warmth from sun or fire!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--purple);">
+                        <div class="icon">🏠</div>
+                        <h4>SHELTER</h4>
+                        <p>A safe place to live!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🌈</div>
+                        <h4>SPACE</h4>
+                        <p>Room to move and grow!</p>
+                    </div>
+                </div>
+
+                <h3>Different Living Things Need These Too! 🐾</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🌻</div>
+                        <h4>Plants Need</h4>
+                        <p>Water, sunlight (heat), air, space, soil (shelter)!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">🐕</div>
+                        <h4>Dogs Need</h4>
+                        <p>Air, water, food, warmth, home, yard to run!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--orange);">
+                        <div class="icon">🐠</div>
+                        <h4>Fish Need</h4>
+                        <p>Water (to breathe), food, warm water, space to swim!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">👧</div>
+                        <h4>You Need</h4>
+                        <p>Air, water, healthy food, clothes, home, playground!</p>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <h3>🎯 Activity: Match the Need!</h3>
+                    <p>Help each living thing get what it needs!</p>
+                    
+                    <div id="b22-matching" style="display: grid; gap: 2rem; margin: 2rem 0;">
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--blue);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">🌸 A flower in the garden needs:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b22-q1', 'water')">💧 Water and sunlight</div>
+                                <div class="option" onclick="selectOption(this, 'b22-q1', 'toys')">🎮 Toys and games</div>
+                                <div class="option" onclick="selectOption(this, 'b22-q1', 'nothing')">Nothing at all</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--blue);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">🐰 A bunny needs:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b22-q2', 'rocks')">🪨 Only rocks</div>
+                                <div class="option" onclick="selectOption(this, 'b22-q2', 'food')">🥕 Food, water, and a safe home</div>
+                                <div class="option" onclick="selectOption(this, 'b22-q2', 'tv')">📺 A television</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--blue);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">👶 A baby needs:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b22-q3', 'basic')">🍼 Food, water, warmth, and love</div>
+                                <div class="option" onclick="selectOption(this, 'b22-q3', 'money')">💰 Only money</div>
+                                <div class="option" onclick="selectOption(this, 'b22-q3', 'dirt')">🪨 Dirt and rocks</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-check" onclick="checkB22Activity()">Check My Answers!</button>
+                    <div id="b22-feedback" class="feedback"></div>
+                </div>
+
+                <div class="quiz-box">
+                    <h3>📝 Quiz Time!</h3>
+                    <div id="b22-quiz"></div>
+                    <button class="btn btn-check" onclick="checkQuiz('b22')" style="margin-top: 1.5rem;">Check My Quiz!</button>
+                    <div id="b22-quiz-score" class="score-display" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- B2.3 PAGE -->
+        <div id="b23" class="page">
+            <div class="card" style="border-color: var(--green);">
+                <h2>B2.3 - Body Features Help Us! 🦋</h2>
+                <p>Plants, animals, and people have special <strong>physical characteristics</strong> (body parts) that help them meet their needs!</p>
+
+                <h3>Animal Features 🐾</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">🦅</div>
+                        <h4>Birds Have Wings</h4>
+                        <p>Wings help them fly to find food!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--orange);">
+                        <div class="icon">🐠</div>
+                        <h4>Fish Have Fins</h4>
+                        <p>Fins help them swim in water!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🐻</div>
+                        <h4>Bears Have Fur</h4>
+                        <p>Fur keeps them warm!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--purple);">
+                        <div class="icon">🦒</div>
+                        <h4>Giraffes Have Long Necks</h4>
+                        <p>Reach high leaves on trees!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🐘</div>
+                        <h4>Elephants Have Trunks</h4>
+                        <p>Grab food and drink water!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--cyan);">
+                        <div class="icon">🐰</div>
+                        <h4>Rabbits Have Big Ears</h4>
+                        <p>Hear danger coming!</p>
+                    </div>
+                </div>
+
+                <h3>Plant Features 🌱</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🌳</div>
+                        <h4>Roots</h4>
+                        <p>Suck up water from soil!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--yellow);">
+                        <div class="icon">🍃</div>
+                        <h4>Leaves</h4>
+                        <p>Catch sunlight for energy!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🌺</div>
+                        <h4>Flowers</h4>
+                        <p>Make seeds for new plants!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--purple);">
+                        <div class="icon">🌵</div>
+                        <h4>Cactus Spikes</h4>
+                        <p>Keep animals away!</p>
+                    </div>
+                </div>
+
+                <h3>Human Features 👨‍👩‍👧</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🦵</div>
+                        <h4>Legs</h4>
+                        <p>Help us walk and run!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">👐</div>
+                        <h4>Hands</h4>
+                        <p>Grab and hold things!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--orange);">
+                        <div class="icon">👀</div>
+                        <h4>Eyes</h4>
+                        <p>See the world around us!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">👂</div>
+                        <h4>Ears</h4>
+                        <p>Hear sounds and music!</p>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <h3>🎯 Activity: Match Body Part to Job!</h3>
+                    <p>Match each body part with what it helps the animal do!</p>
+                    
+                    <div id="b23-matching" style="display: grid; gap: 2rem; margin: 2rem 0;">
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--green);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">🦅 Bird's wings help it:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b23-q1', 'fly')">✈️ Fly in the sky</div>
+                                <div class="option" onclick="selectOption(this, 'b23-q1', 'swim')">🏊 Swim underwater</div>
+                                <div class="option" onclick="selectOption(this, 'b23-q1', 'dig')">⛏️ Dig holes</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--green);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">🌳 Tree's roots help it:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b23-q2', 'water')">💧 Get water from the ground</div>
+                                <div class="option" onclick="selectOption(this, 'b23-q2', 'fly')">✈️ Fly away</div>
+                                <div class="option" onclick="selectOption(this, 'b23-q2', 'talk')">💬 Talk to other trees</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--green);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">🐘 Elephant's trunk helps it:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b23-q3', 'grab')">🤲 Grab food and water</div>
+                                <div class="option" onclick="selectOption(this, 'b23-q3', 'hide')">🙈 Hide from other animals</div>
+                                <div class="option" onclick="selectOption(this, 'b23-q3', 'sleep')">😴 Sleep better</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-check" onclick="checkB23Activity()">Check My Answers!</button>
+                    <div id="b23-feedback" class="feedback"></div>
+                </div>
+
+                <div class="quiz-box">
+                    <h3>📝 Quiz Time!</h3>
+                    <div id="b23-quiz"></div>
+                    <button class="btn btn-check" onclick="checkQuiz('b23')" style="margin-top: 1.5rem;">Check My Quiz!</button>
+                    <div id="b23-quiz-score" class="score-display" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- B2.4 PAGE -->
+        <div id="b24" class="page">
+            <div class="card" style="border-color: var(--blue);">
+                <h2>B2.4 - Our Amazing Body! 👁️</h2>
+                <p>Our body has many parts that do different jobs! Let's learn about them!</p>
+
+                <h3>Main Body Parts 🦴</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🧠</div>
+                        <h4>Brain</h4>
+                        <p>Helps us think and learn!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--red);">
+                        <div class="icon">❤️</div>
+                        <h4>Heart</h4>
+                        <p>Pumps blood through body!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--cyan);">
+                        <div class="icon">🫁</div>
+                        <h4>Lungs</h4>
+                        <p>Help us breathe air!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--orange);">
+                        <div class="icon">🦴</div>
+                        <h4>Bones</h4>
+                        <p>Hold our body up!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--purple);">
+                        <div class="icon">💪</div>
+                        <h4>Muscles</h4>
+                        <p>Help us move!</p>
+                    </div>
+                </div>
+
+                <h3>Our Five Senses! 🌟</h3>
+                <p>We have special <strong>sensory organs</strong> that help us explore the world!</p>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">👀</div>
+                        <h4>EYES - Sight</h4>
+                        <p>We SEE colors and shapes!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--orange);">
+                        <div class="icon">👂</div>
+                        <h4>EARS - Hearing</h4>
+                        <p>We HEAR music and sounds!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">👃</div>
+                        <h4>NOSE - Smell</h4>
+                        <p>We SMELL flowers and cookies!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--purple);">
+                        <div class="icon">👅</div>
+                        <h4>TONGUE - Taste</h4>
+                        <p>We TASTE yummy food!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">✋</div>
+                        <h4>SKIN - Touch</h4>
+                        <p>We FEEL soft and hard things!</p>
+                    </div>
+                </div>
+
+                <h3>Other Important Body Parts 🙌</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--yellow);">
+                        <div class="icon">🦷</div>
+                        <h4>Teeth</h4>
+                        <p>Chew our food!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🫃</div>
+                        <h4>Stomach</h4>
+                        <p>Digests our food!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🦶</div>
+                        <h4>Feet</h4>
+                        <p>Help us walk and run!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">👐</div>
+                        <h4>Hands</h4>
+                        <p>Grab and hold things!</p>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <h3>🎯 Activity: Body Part Functions!</h3>
+                    <p>Match each body part with its job!</p>
+                    
+                    <div id="b24-matching" style="display: grid; gap: 2rem; margin: 2rem 0;">
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--blue);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">👀 Your EYES help you:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b24-q1', 'see')">👁️ See and look at things</div>
+                                <div class="option" onclick="selectOption(this, 'b24-q1', 'hear')">👂 Hear sounds</div>
+                                <div class="option" onclick="selectOption(this, 'b24-q1', 'smell')">👃 Smell flowers</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--blue);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">👃 Your NOSE helps you:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b24-q2', 'see')">👁️ See things</div>
+                                <div class="option" onclick="selectOption(this, 'b24-q2', 'smell')">🌸 Smell things</div>
+                                <div class="option" onclick="selectOption(this, 'b24-q2', 'walk')">🚶 Walk around</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--blue);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">❤️ Your HEART helps you:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b24-q3', 'think')">🧠 Think and learn</div>
+                                <div class="option" onclick="selectOption(this, 'b24-q3', 'pump')">💓 Pump blood through body</div>
+                                <div class="option" onclick="selectOption(this, 'b24-q3', 'breathe')">💨 Breathe air</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--blue);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">👂 Your EARS help you:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b24-q4', 'taste')">👅 Taste food</div>
+                                <div class="option" onclick="selectOption(this, 'b24-q4', 'hear')">🎵 Hear sounds</div>
+                                <div class="option" onclick="selectOption(this, 'b24-q4', 'see')">👁️ See colors</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-check" onclick="checkB24Activity()">Check My Answers!</button>
+                    <div id="b24-feedback" class="feedback"></div>
+                </div>
+
+                <div class="quiz-box">
+                    <h3>📝 Quiz Time!</h3>
+                    <div id="b24-quiz"></div>
+                    <button class="btn btn-check" onclick="checkQuiz('b24')" style="margin-top: 1.5rem;">Check My Quiz!</button>
+                    <div id="b24-quiz-score" class="score-display" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- B2.5 PAGE -->
+        <div id="b25" class="page">
+            <div class="card" style="border-color: var(--purple);">
+                <h2>B2.5 - Healthy Environment 🌈</h2>
+                <p>A <strong>healthy environment</strong> has clean air, clean water, and good food! This helps ALL living things stay healthy!</p>
+
+                <h3>What Makes a Healthy Environment? 🌍</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--cyan);">
+                        <div class="icon">💨</div>
+                        <h4>Clean Air</h4>
+                        <p>Fresh air to breathe!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">💧</div>
+                        <h4>Clean Water</h4>
+                        <p>Pure water to drink!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🥗</div>
+                        <h4>Healthy Food</h4>
+                        <p>Fresh fruits and veggies!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--yellow);">
+                        <div class="icon">🌳</div>
+                        <h4>Plants & Trees</h4>
+                        <p>Make oxygen for us!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--orange);">
+                        <div class="icon">☀️</div>
+                        <h4>Sunshine</h4>
+                        <p>Gives us warmth and vitamin D!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🏞️</div>
+                        <h4>Natural Spaces</h4>
+                        <p>Parks and forests to explore!</p>
+                    </div>
+                </div>
+
+                <h3>How Healthy Environment Helps Us 💚</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">😊</div>
+                        <h4>Stay Healthy</h4>
+                        <p>Clean air keeps us from getting sick!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">💪</div>
+                        <h4>Grow Strong</h4>
+                        <p>Good food helps us grow big and strong!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🤸</div>
+                        <h4>Play & Move</h4>
+                        <p>Safe spaces let us run and play!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--purple);">
+                        <div class="icon">😴</div>
+                        <h4>Rest Well</h4>
+                        <p>Clean environment helps us sleep!</p>
+                    </div>
+                </div>
+
+                <h3>Keeping Our Environment Healthy! 🌟</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🗑️</div>
+                        <h4>Don't Litter</h4>
+                        <p>Keep our Earth clean!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">♻️</div>
+                        <h4>Recycle</h4>
+                        <p>Use things again!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--orange);">
+                        <div class="icon">🌱</div>
+                        <h4>Plant Trees</h4>
+                        <p>Trees clean our air!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--cyan);">
+                        <div class="icon">💧</div>
+                        <h4>Save Water</h4>
+                        <p>Turn off tap when brushing teeth!</p>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <h3>🎯 Activity: Healthy vs Unhealthy!</h3>
+                    <p>Which things make a HEALTHY environment?</p>
+                    
+                    <div id="b25-items" style="display: grid; gap: 2rem; margin: 2rem 0;">
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--purple);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">🏞️ A park with lots of garbage everywhere:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b25-q1', 'unhealthy')">😞 Unhealthy</div>
+                                <div class="option" onclick="selectOption(this, 'b25-q1', 'healthy')">😊 Healthy</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--purple);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">💧 Clean water in a river with fish:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b25-q2', 'healthy')">😊 Healthy</div>
+                                <div class="option" onclick="selectOption(this, 'b25-q2', 'unhealthy')">😞 Unhealthy</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--purple);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">🍎 Fresh fruits and vegetables to eat:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b25-q3', 'healthy')">😊 Healthy</div>
+                                <div class="option" onclick="selectOption(this, 'b25-q3', 'unhealthy')">😞 Unhealthy</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--purple);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">🏭 Dirty smoke coming from factories:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b25-q4', 'unhealthy')">😞 Unhealthy</div>
+                                <div class="option" onclick="selectOption(this, 'b25-q4', 'healthy')">😊 Healthy</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-check" onclick="checkB25Activity()">Check My Answers!</button>
+                    <div id="b25-feedback" class="feedback"></div>
+                </div>
+
+                <div class="quiz-box">
+                    <h3>📝 Quiz Time!</h3>
+                    <div id="b25-quiz"></div>
+                    <button class="btn btn-check" onclick="checkQuiz('b25')" style="margin-top: 1.5rem;">Check My Quiz!</button>
+                    <div id="b25-quiz-score" class="score-display" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- B2.6 PAGE -->
+        <div id="b26" class="page">
+            <div class="card" style="border-color: var(--orange);">
+                <h2>B2.6 - Helping Each Other! 🤝</h2>
+                <p>Living things help each other in AMAZING ways! Let's see how!</p>
+
+                <h3>How Living Things Help Each Other 🌟</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--yellow);">
+                        <div class="icon">🐝</div>
+                        <h4>Bees Help Flowers</h4>
+                        <p>Spread pollen so flowers make seeds!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🌳</div>
+                        <h4>Trees Help Us</h4>
+                        <p>Give us oxygen to breathe!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🐄</div>
+                        <h4>Cows Give Us Milk</h4>
+                        <p>We drink milk for calcium!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--blue);">
+                        <div class="icon">🐕</div>
+                        <h4>We Help Pets</h4>
+                        <p>Give them food, water, and home!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--purple);">
+                        <div class="icon">🌻</div>
+                        <h4>Plants Feed Animals</h4>
+                        <p>Animals eat plants for food!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--orange);">
+                        <div class="icon">🐦</div>
+                        <h4>Birds Eat Insects</h4>
+                        <p>Keep bug population balanced!</p>
+                    </div>
+                </div>
+
+                <h3>Food Chains! 🔗</h3>
+                <p>Living things are connected through what they eat!</p>
+                <div style="background: white; padding: 3rem; border-radius: 20px; margin: 2rem 0; border: 5px solid var(--green); text-align: center;">
+                    <div style="font-size: 4rem; display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                        <span>☀️</span>
+                        <span>→</span>
+                        <span>🌱</span>
+                        <span>→</span>
+                        <span>🐰</span>
+                        <span>→</span>
+                        <span>🦊</span>
+                    </div>
+                    <p style="font-size: 1.4rem; margin-top: 2rem; font-weight: 800;">Sun → Plant → Rabbit → Fox</p>
+                    <p style="font-size: 1.3rem; margin-top: 1rem;">The sun helps plants grow, rabbits eat plants, foxes eat rabbits!</p>
+                </div>
+
+                <h3>How People Help Nature 🌍</h3>
+                <div class="example-grid">
+                    <div class="example-card" style="border-color: var(--green);">
+                        <div class="icon">🌱</div>
+                        <h4>Plant Gardens</h4>
+                        <p>Grow food for ourselves and animals!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--cyan);">
+                        <div class="icon">🐦</div>
+                        <h4>Bird Feeders</h4>
+                        <p>Give birds food in winter!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--pink);">
+                        <div class="icon">🏥</div>
+                        <h4>Save Animals</h4>
+                        <p>Help sick or hurt animals!</p>
+                    </div>
+                    <div class="example-card" style="border-color: var(--yellow);">
+                        <div class="icon">♻️</div>
+                        <h4>Recycle</h4>
+                        <p>Keep Earth clean for all!</p>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <h3>🎯 Activity: Who Helps Who?</h3>
+                    <p>Match how these living things help each other!</p>
+                    
+                    <div id="b26-matching" style="display: grid; gap: 2rem; margin: 2rem 0;">
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--orange);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">🐝 Bees help flowers by:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b26-q1', 'pollinate')">🌸 Spreading pollen to make new flowers</div>
+                                <div class="option" onclick="selectOption(this, 'b26-q1', 'water')">💧 Watering them</div>
+                                <div class="option" onclick="selectOption(this, 'b26-q1', 'eat')">🍽️ Eating them all</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--orange);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">🌳 Trees help us by:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b26-q2', 'oxygen')">💨 Giving us oxygen to breathe</div>
+                                <div class="option" onclick="selectOption(this, 'b26-q2', 'nothing')">❌ They don't help us</div>
+                                <div class="option" onclick="selectOption(this, 'b26-q2', 'money')">💰 Giving us money</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid var(--orange);">
+                            <p style="font-weight: 800; margin-bottom: 1rem; font-size: 1.4rem;">👨‍🌾 We help plants by:</p>
+                            <div class="options">
+                                <div class="option" onclick="selectOption(this, 'b26-q3', 'water')">💧 Watering and caring for them</div>
+                                <div class="option" onclick="selectOption(this, 'b26-q3', 'step')">👟 Stepping on them</div>
+                                <div class="option" onclick="selectOption(this, 'b26-q3', 'ignore')">🙅 Ignoring them</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-check" onclick="checkB26Activity()">Check My Answers!</button>
+                    <div id="b26-feedback" class="feedback"></div>
+                </div>
+
+                <div class="quiz-box">
+                    <h3>📝 Quiz Time!</h3>
+                    <div id="b26-quiz"></div>
+                    <button class="btn btn-check" onclick="checkQuiz('b26')" style="margin-top: 1.5rem;">Check My Quiz!</button>
+                    <div id="b26-quiz-score" class="score-display" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Questions Database
+        const quizData = {
+            b21: [
+                {
+                    question: "Which of these is a living thing?",
+                    options: ["A rock", "A tree", "Water", "The sun"],
+                    correct: 1
+                },
+                {
+                    question: "Which is a non-living thing?",
+                    options: ["A dog", "A flower", "Air", "A bird"],
+                    correct: 2
+                },
+                {
+                    question: "Living things can:",
+                    options: ["Never move", "Grow and have babies", "Only stay still", "Never change"],
+                    correct: 1
+                },
+                {
+                    question: "Why do plants need sunlight?",
+                    options: ["To look pretty", "To grow and make food", "To sleep", "They don't need it"],
+                    correct: 1
+                },
+                {
+                    question: "How are living and non-living things connected?",
+                    options: ["They never work together", "Living things need non-living things like water and air", "Only some living things need them", "They don't connect"],
+                    correct: 1
+                }
+            ],
+            b22: [
+                {
+                    question: "How many basic needs do living things have?",
+                    options: ["3", "6", "10", "1"],
+                    correct: 1
+                },
+                {
+                    question: "Which is NOT a basic need?",
+                    options: ["Air", "Water", "Toys", "Food"],
+                    correct: 2
+                },
+                {
+                    question: "Why do we need shelter?",
+                    options: ["To play games", "To have a safe place to live", "To store toys", "We don't need it"],
+                    correct: 1
+                },
+                {
+                    question: "All living things need:",
+                    options: ["Only food", "Air, water, food, heat, shelter, and space", "Just water", "Nothing"],
+                    correct: 1
+                },
+                {
+                    question: "Why do animals need space?",
+                    options: ["To look big", "To move around and grow", "To sleep only", "They don't need it"],
+                    correct: 1
+                }
+            ],
+            b23: [
+                {
+                    question: "Bird wings help them:",
+                    options: ["Swim", "Fly", "Dig", "Sleep"],
+                    correct: 1
+                },
+                {
+                    question: "What do plant roots do?",
+                    options: ["Make flowers", "Get water from soil", "Fly away", "Nothing"],
+                    correct: 1
+                },
+                {
+                    question: "Why does a giraffe have a long neck?",
+                    options: ["To look tall", "To reach high leaves on trees", "To sleep better", "To hide"],
+                    correct: 1
+                },
+                {
+                    question: "Our eyes help us:",
+                    options: ["Hear sounds", "See things", "Smell flowers", "Taste food"],
+                    correct: 1
+                },
+                {
+                    question: "Fish fins help them:",
+                    options: ["Fly", "Swim in water", "Walk on land", "Climb trees"],
+                    correct: 1
+                }
+            ],
+            b24: [
+                {
+                    question: "Which body part helps us think?",
+                    options: ["Heart", "Brain", "Stomach", "Feet"],
+                    correct: 1
+                },
+                {
+                    question: "What do our ears help us do?",
+                    options: ["See", "Hear sounds", "Taste", "Smell"],
+                    correct: 1
+                },
+                {
+                    question: "Our nose is for:",
+                    options: ["Seeing", "Hearing", "Smelling", "Walking"],
+                    correct: 2
+                },
+                {
+                    question: "What does your heart do?",
+                    options: ["Help you see", "Pump blood", "Help you hear", "Make you tall"],
+                    correct: 1
+                },
+                {
+                    question: "How many senses do we have?",
+                    options: ["3", "5", "10", "2"],
+                    correct: 1
+                }
+            ],
+            b25: [
+                {
+                    question: "What is part of a healthy environment?",
+                    options: ["Lots of garbage", "Clean air and water", "Dirty rivers", "No plants"],
+                    correct: 1
+                },
+                {
+                    question: "Why do we need clean air?",
+                    options: ["To look at", "To breathe and stay healthy", "To play with", "We don't need it"],
+                    correct: 1
+                },
+                {
+                    question: "What helps keep our Earth clean?",
+                    options: ["Littering", "Throwing garbage anywhere", "Recycling and not littering", "Making more garbage"],
+                    correct: 2
+                },
+                {
+                    question: "Healthy food helps us:",
+                    options: ["Get sick", "Grow strong and stay healthy", "Feel tired", "Stay small"],
+                    correct: 1
+                },
+                {
+                    question: "Trees help make our environment healthy by:",
+                    options: ["Taking away air", "Making oxygen for us to breathe", "Making more garbage", "Nothing"],
+                    correct: 1
+                }
+            ],
+            b26: [
+                {
+                    question: "How do bees help flowers?",
+                    options: ["Eat them all", "Spread pollen to make new flowers", "Break them", "Hide them"],
+                    correct: 1
+                },
+                {
+                    question: "What do trees give us?",
+                    options: ["Toys", "Oxygen to breathe", "Garbage", "Nothing"],
+                    correct: 1
+                },
+                {
+                    question: "How can we help animals?",
+                    options: ["Scare them away", "Give them food and safe homes", "Chase them", "Ignore them"],
+                    correct: 1
+                },
+                {
+                    question: "In a food chain, what happens?",
+                    options: ["Nothing", "Living things eat other living things", "Everything disappears", "Animals just sleep"],
+                    correct: 1
+                },
+                {
+                    question: "People help plants by:",
+                    options: ["Stepping on them", "Watering and caring for them", "Pulling them out", "Ignoring them"],
+                    correct: 1
+                }
+            ]
+        };
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (pageId !== 'home' && !document.getElementById(`${pageId}-quiz`).innerHTML) {
+                loadQuiz(pageId);
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Load Quiz
+        function loadQuiz(section) {
+            const quizContainer = document.getElementById(`${section}-quiz`);
+            const questions = quizData[section];
+            
+            let html = '';
+            questions.forEach((q, index) => {
+                html += `
+                    <div class="question" data-question="${index}">
+                        <h4>Question ${index + 1}: ${q.question}</h4>
+                        <div class="options">
+                            ${q.options.map((opt, optIndex) => `
+                                <div class="option" onclick="selectQuizOption(this, '${section}', ${index}, ${optIndex})">
+                                    ${opt}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="feedback" id="${section}-q${index}-feedback"></div>
+                    </div>
+                `;
+            });
+            
+            quizContainer.innerHTML = html;
+        }
+
+        // Select Quiz Option
+        function selectQuizOption(element, section, questionIndex, optionIndex) {
+            const question = element.closest('.question');
+            question.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            element.dataset.selected = optionIndex;
+        }
+
+        // Check Quiz
+        function checkQuiz(section) {
+            const questions = quizData[section];
+            let correct = 0;
+            
+            questions.forEach((q, index) => {
+                const question = document.querySelector(`#${section}-quiz .question[data-question="${index}"]`);
+                const selected = question.querySelector('.option.selected');
+                const feedback = document.getElementById(`${section}-q${index}-feedback`);
+                
+                if (selected) {
+                    const selectedIndex = parseInt(selected.dataset.selected);
+                    question.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('correct', 'incorrect');
+                    });
+                    
+                    if (selectedIndex === q.correct) {
+                        selected.classList.add('correct');
+                        feedback.className = 'feedback correct show';
+                        feedback.textContent = '✓ Correct! Great job!';
+                        correct++;
+                    } else {
+                        selected.classList.add('incorrect');
+                        question.querySelectorAll('.option')[q.correct].classList.add('correct');
+                        feedback.className = 'feedback incorrect show';
+                        feedback.textContent = '✗ Not quite. The correct answer is shown in green.';
+                    }
+                }
+            });
+            
+            const scoreDisplay = document.getElementById(`${section}-quiz-score`);
+            scoreDisplay.style.display = 'block';
+            scoreDisplay.innerHTML = `
+                <h3>Your Score: ${correct} / ${questions.length}</h3>
+                <p>${correct === questions.length ? '🎉 WOW! Perfect score!' : 
+                     correct >= questions.length * 0.8 ? '⭐ Super job!' :
+                     correct >= questions.length * 0.6 ? '😊 Good work!' :
+                     '📚 Keep trying! You can do it!'}</p>
+            `;
+        }
+
+        // Drag and Drop Setup
+        let draggedElement = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setupDragAndDrop();
+        });
+
+        function setupDragAndDrop() {
+            const dragItems = document.querySelectorAll('.drag-item');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            
+            dragItems.forEach(item => {
+                item.addEventListener('dragstart', handleDragStart);
+                item.addEventListener('dragend', handleDragEnd);
+            });
+            
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', handleDragOver);
+                zone.addEventListener('drop', handleDrop);
+                zone.addEventListener('dragleave', handleDragLeave);
+            });
+        }
+
+        function handleDragStart(e) {
+            draggedElement = this;
+            this.style.opacity = '0.5';
+        }
+
+        function handleDragEnd(e) {
+            this.style.opacity = '1';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            this.classList.add('drag-over');
+        }
+
+        function handleDragLeave(e) {
+            this.classList.remove('drag-over');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            this.classList.remove('drag-over');
+            
+            if (draggedElement) {
+                this.appendChild(draggedElement);
+                draggedElement = null;
+            }
+        }
+
+        // B2.1 Activity
+        function checkB21Activity() {
+            const dropZones = document.querySelectorAll('#b21 .drop-zone');
+            let correct = 0;
+            let total = 0;
+            
+            dropZones.forEach(zone => {
+                const category = zone.dataset.category;
+                const items = zone.querySelectorAll('.drag-item');
+                
+                items.forEach(item => {
+                    total++;
+                    if (item.dataset.category === category) {
+                        correct++;
+                        item.style.borderColor = '#6BCF7F';
+                    } else {
+                        item.style.borderColor = '#EF476F';
+                    }
+                });
+            });
+            
+            const feedback = document.getElementById('b21-feedback');
+            feedback.className = 'feedback show';
+            
+            if (correct === total && total > 0) {
+                feedback.className = 'feedback correct show';
+                feedback.textContent = `🎉 Amazing! You got all ${total} correct!`;
+            } else {
+                feedback.className = 'feedback incorrect show';
+                feedback.textContent = `You got ${correct} out of ${total} correct. Green is right, red needs to move!`;
+            }
+        }
+
+        function resetB21Activity() {
+            const items = document.querySelectorAll('#b21 .drag-item');
+            const container = document.getElementById('b21-items');
+            
+            items.forEach(item => {
+                item.style.borderColor = '#9D4EDD';
+                container.appendChild(item);
+            });
+            
+            document.getElementById('b21-feedback').className = 'feedback';
+        }
+
+        // Activity Answer Checking
+        const activityAnswers = {
+            b22: { 'b22-q1': 'water', 'b22-q2': 'food', 'b22-q3': 'basic' },
+            b23: { 'b23-q1': 'fly', 'b23-q2': 'water', 'b23-q3': 'grab' },
+            b24: { 'b24-q1': 'see', 'b24-q2': 'smell', 'b24-q3': 'pump', 'b24-q4': 'hear' },
+            b25: { 'b25-q1': 'unhealthy', 'b25-q2': 'healthy', 'b25-q3': 'healthy', 'b25-q4': 'unhealthy' },
+            b26: { 'b26-q1': 'pollinate', 'b26-q2': 'oxygen', 'b26-q3': 'water' }
+        };
+
+        function selectOption(element, questionId, answer) {
+            const options = element.parentElement.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            element.dataset.answer = answer;
+        }
+
+        function checkB22Activity() { checkActivity('b22'); }
+        function checkB23Activity() { checkActivity('b23'); }
+        function checkB24Activity() { checkActivity('b24'); }
+        function checkB25Activity() { checkActivity('b25'); }
+        function checkB26Activity() { checkActivity('b26'); }
+
+        function checkActivity(section) {
+            const answers = activityAnswers[section];
+            let correct = 0;
+            const total = Object.keys(answers).length;
+            
+            Object.keys(answers).forEach(qId => {
+                const allOptions = document.querySelectorAll(`[onclick*="${qId}"]`);
+                
+                allOptions.forEach(opt => {
+                    if (opt.classList.contains('selected')) {
+                        if (opt.dataset.answer === answers[qId]) {
+                            opt.classList.add('correct');
+                            opt.classList.remove('incorrect');
+                            correct++;
+                        } else {
+                            opt.classList.add('incorrect');
+                            opt.classList.remove('correct');
+                        }
+                    }
+                });
+            });
+            
+            const feedback = document.getElementById(`${section}-feedback`);
+            feedback.className = correct === total ? 'feedback correct show' : 'feedback incorrect show';
+            feedback.textContent = correct === total ? 
+                `🎉 Perfect! All ${total} correct!` : 
+                `You got ${correct} out of ${total} correct. Try the red ones again!`;
+        }
+    </script>
+</body>
+</html>
