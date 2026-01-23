@@ -295,6 +295,58 @@
             .card h2 { font-size: 2.2rem; }
             .back-button { top: 10px; left: 10px; padding: 0.8rem 1.5rem; font-size: 1rem; }
         }
+        /* Click-to-Read Styles */
+        .readable {
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .readable:hover {
+            background-color: rgba(157, 78, 221, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .readable::after {
+            content: '🔊';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 1.5rem;
+        }
+        
+        .readable:hover::after {
+            opacity: 0.7;
+        }
+        
+        .card p.readable:hover {
+            background-color: rgba(107, 207, 127, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+        
+        .card h3.readable:hover {
+            color: var(--purple);
+        }
+        
+        .example-card.readable:hover {
+            border-color: var(--purple) !important;
+        }
+        
+        .reading-now {
+            animation: pulse-reading 1s infinite;
+        }
+        
+        @keyframes pulse-reading {
+            0%, 100% { 
+                box-shadow: 0 0 0 0 rgba(157, 78, 221, 0.7);
+            }
+            50% { 
+                box-shadow: 0 0 0 15px rgba(157, 78, 221, 0);
+            }
+        }
     </style>
 </head>
 <body>
@@ -1858,6 +1910,119 @@
         function checkB24FillBlanks() { checkGenericFillBlanks('b24'); }
         function checkB25FillBlanks() { checkGenericFillBlanks('b25'); }
         function checkB26FillBlanks() { checkGenericFillBlanks('b26'); }
+
+        // Click-to-Read Functionality
+        let currentReadingElement = null;
+        
+        function makeElementsClickable() {
+            const activePage = document.querySelector('.page.active');
+            if (!activePage || activePage.id === 'home') return;
+            
+            const card = activePage.querySelector('.card');
+            if (!card) return;
+            
+            // Make paragraphs clickable (not in activities/quizzes)
+            const paragraphs = card.querySelectorAll('p');
+            paragraphs.forEach(p => {
+                if (!p.closest('.activity-box') && 
+                    !p.closest('.quiz-box') && 
+                    !p.closest('.audio-controls') &&
+                    !p.closest('.feedback')) {
+                    p.classList.add('readable');
+                    p.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        readElement(this);
+                    });
+                }
+            });
+            
+            // Make headings clickable
+            const headings = card.querySelectorAll('h3');
+            headings.forEach(h => {
+                if (!h.closest('.activity-box') && !h.closest('.quiz-box')) {
+                    h.classList.add('readable');
+                    h.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        readElement(this);
+                    });
+                }
+            });
+            
+            // Make example cards clickable
+            const exampleCards = card.querySelectorAll('.example-card');
+            exampleCards.forEach(ec => {
+                ec.classList.add('readable');
+                ec.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    readElement(this);
+                });
+            });
+        }
+        
+        function readElement(element) {
+            // Stop any current reading
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            
+            // Remove previous reading indicator
+            if (currentReadingElement) {
+                currentReadingElement.classList.remove('reading-now');
+            }
+            
+            // Get text to read
+            let textToRead = '';
+            
+            if (element.classList.contains('example-card')) {
+                const title = element.querySelector('h4');
+                const desc = element.querySelector('p');
+                if (title) textToRead += title.textContent + '. ';
+                if (desc) textToRead += desc.textContent;
+            } else {
+                textToRead = element.textContent;
+            }
+            
+            textToRead = textToRead.trim();
+            
+            if (!textToRead) return;
+            
+            // Create and configure utterance
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.rate = 0.9;
+            utterance.pitch = 1.1;
+            utterance.volume = 1.0;
+            
+            // Add visual indicator
+            element.classList.add('reading-now');
+            currentReadingElement = element;
+            
+            // Remove indicator when done
+            utterance.onend = function() {
+                element.classList.remove('reading-now');
+                currentReadingElement = null;
+            };
+            
+            utterance.onerror = function() {
+                element.classList.remove('reading-now');
+                currentReadingElement = null;
+            };
+            
+            // Speak!
+            speechSynthesis.speak(utterance);
+        }
+        
+        // Update the original showPage function to make elements clickable
+        const originalShowPageClick = showPage;
+        showPage = function(pageId, event) {
+            originalShowPageClick(pageId, event);
+            // Add click-to-read after page loads
+            setTimeout(makeElementsClickable, 100);
+        };
+        
+        // Make elements clickable on initial load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(makeElementsClickable, 500);
+        });
     </script>
 </body>
 </html>
