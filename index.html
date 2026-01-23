@@ -303,28 +303,32 @@
         }
         
         .readable:hover {
-            background-color: rgba(157, 78, 221, 0.1);
-            transform: scale(1.02);
+            background-color: rgba(157, 78, 221, 0.15);
+            transform: scale(1.01);
+            border-radius: 10px;
         }
         
         .readable::after {
             content: '🔊';
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: 5px;
+            right: 5px;
             opacity: 0;
             transition: opacity 0.3s;
-            font-size: 1.5rem;
+            font-size: 1.8rem;
+            pointer-events: none;
         }
         
         .readable:hover::after {
-            opacity: 0.7;
+            opacity: 0.8;
+        }
+        
+        .card p.readable {
+            padding: 0.5rem;
         }
         
         .card p.readable:hover {
-            background-color: rgba(107, 207, 127, 0.1);
-            padding: 1rem;
-            border-radius: 10px;
+            background-color: rgba(107, 207, 127, 0.15);
         }
         
         .card h3.readable:hover {
@@ -336,7 +340,8 @@
         }
         
         .reading-now {
-            animation: pulse-reading 1s infinite;
+            animation: pulse-reading 1.5s infinite;
+            border: 3px solid var(--purple) !important;
         }
         
         @keyframes pulse-reading {
@@ -344,7 +349,7 @@
                 box-shadow: 0 0 0 0 rgba(157, 78, 221, 0.7);
             }
             50% { 
-                box-shadow: 0 0 0 15px rgba(157, 78, 221, 0);
+                box-shadow: 0 0 0 20px rgba(157, 78, 221, 0);
             }
         }
     </style>
@@ -1911,7 +1916,10 @@
         function checkB25FillBlanks() { checkGenericFillBlanks('b25'); }
         function checkB26FillBlanks() { checkGenericFillBlanks('b26'); }
 
-        // Click-to-Read Functionality
+        // ============================================
+        // CLICK-TO-READ FUNCTIONALITY
+        // ============================================
+        
         let currentReadingElement = null;
         
         function makeElementsClickable() {
@@ -1921,18 +1929,24 @@
             const card = activePage.querySelector('.card');
             if (!card) return;
             
-            // Make paragraphs clickable (not in activities/quizzes)
+            // Remove old listeners and classes first
+            document.querySelectorAll('.readable').forEach(el => {
+                el.classList.remove('readable');
+            });
+            
+            // Make paragraphs clickable
             const paragraphs = card.querySelectorAll('p');
             paragraphs.forEach(p => {
                 if (!p.closest('.activity-box') && 
                     !p.closest('.quiz-box') && 
                     !p.closest('.audio-controls') &&
-                    !p.closest('.feedback')) {
+                    !p.closest('.feedback') &&
+                    !p.closest('.score-display')) {
                     p.classList.add('readable');
-                    p.addEventListener('click', function(e) {
+                    p.onclick = function(e) {
                         e.stopPropagation();
                         readElement(this);
-                    });
+                    };
                 }
             });
             
@@ -1941,36 +1955,42 @@
             headings.forEach(h => {
                 if (!h.closest('.activity-box') && !h.closest('.quiz-box')) {
                     h.classList.add('readable');
-                    h.addEventListener('click', function(e) {
+                    h.onclick = function(e) {
                         e.stopPropagation();
                         readElement(this);
-                    });
+                    };
                 }
             });
             
             // Make example cards clickable
             const exampleCards = card.querySelectorAll('.example-card');
             exampleCards.forEach(ec => {
-                ec.classList.add('readable');
-                ec.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    readElement(this);
-                });
+                if (!ec.classList.contains('readable')) {
+                    ec.classList.add('readable');
+                    ec.onclick = function(e) {
+                        e.stopPropagation();
+                        readElement(this);
+                    };
+                }
             });
+            
+            console.log('✅ Click-to-read enabled! Click any text to hear it.');
         }
         
         function readElement(element) {
+            console.log('🔊 Reading element:', element.tagName);
+            
             // Stop any current reading
             if (speechSynthesis.speaking) {
                 speechSynthesis.cancel();
             }
             
-            // Remove previous reading indicator
+            // Remove previous indicator
             if (currentReadingElement) {
                 currentReadingElement.classList.remove('reading-now');
             }
             
-            // Get text to read
+            // Get text
             let textToRead = '';
             
             if (element.classList.contains('example-card')) {
@@ -1983,45 +2003,63 @@
             }
             
             textToRead = textToRead.trim();
-            
             if (!textToRead) return;
             
-            // Create and configure utterance
+            console.log('📢 Speaking:', textToRead.substring(0, 50) + '...');
+            
+            // Create utterance
             const utterance = new SpeechSynthesisUtterance(textToRead);
             utterance.rate = 0.9;
             utterance.pitch = 1.1;
             utterance.volume = 1.0;
             
-            // Add visual indicator
+            // Visual indicator
             element.classList.add('reading-now');
             currentReadingElement = element;
             
-            // Remove indicator when done
+            // Remove when done
             utterance.onend = function() {
                 element.classList.remove('reading-now');
                 currentReadingElement = null;
             };
             
-            utterance.onerror = function() {
+            utterance.onerror = function(e) {
+                console.error('Speech error:', e);
                 element.classList.remove('reading-now');
                 currentReadingElement = null;
             };
             
-            // Speak!
+            // Speak
             speechSynthesis.speak(utterance);
         }
         
-        // Update the original showPage function to make elements clickable
-        const originalShowPageClick = showPage;
+        // Wrap the original showPage to add click functionality
+        const _originalShowPage = showPage;
         showPage = function(pageId, event) {
-            originalShowPageClick(pageId, event);
-            // Add click-to-read after page loads
-            setTimeout(makeElementsClickable, 100);
+            // Stop any reading
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            if (currentReadingElement) {
+                currentReadingElement.classList.remove('reading-now');
+                currentReadingElement = null;
+            }
+            
+            // Call original
+            _originalShowPage(pageId, event);
+            
+            // Make elements clickable after page loads
+            setTimeout(function() {
+                makeElementsClickable();
+            }, 200);
         };
         
-        // Make elements clickable on initial load
-        document.addEventListener('DOMContentLoaded', function() {
-            setTimeout(makeElementsClickable, 500);
+        // Initialize on load
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                makeElementsClickable();
+                console.log('🎯 Click-to-read ready! Hover and click any text.');
+            }, 500);
         });
     </script>
 </body>
